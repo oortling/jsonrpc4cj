@@ -1,0 +1,19 @@
+{
+  "TestCaseId(TestSuiteId(jsonrpc, JsonRpcBenchmarks), benchMultipleRequests)10_Duration[0]": 18224.184261,
+  "TestCaseId(TestSuiteId(jsonrpc, JsonRpcBenchmarks), benchMultipleRequests)100_Duration[0]": 176950.318369,
+  "TestCaseId(TestSuiteId(jsonrpc, JsonRpcBenchmarks), benchMultipleRequests)1000_Duration[0]": 1894029.783168,
+  "TestCaseId(TestSuiteId(jsonrpc, JsonRpcBenchmarks), benchBatchProcessing)5_Duration[0]": 89815.331347,
+  "TestCaseId(TestSuiteId(jsonrpc, JsonRpcBenchmarks), benchBatchProcessing)10_Duration[0]": 180124.299068,
+  "TestCaseId(TestSuiteId(jsonrpc, JsonRpcBenchmarks), benchBatchProcessing)50_Duration[0]": 912515.869419,
+  "TestCaseId(TestSuiteId(jsonrpc, JsonRpcBenchmarks), benchSimpleAddition)-_Duration[0]": 56.974191,
+  "TestCaseId(TestSuiteId(jsonrpc, JsonRpcBenchmarks), benchEchoOperation)-_Duration[0]": 120.992653,
+  "TestCaseId(TestSuiteId(jsonrpc, JsonRpcBenchmarks), benchJsonParsing)-_Duration[0]": 1739.329752,
+  "TestCaseId(TestSuiteId(jsonrpc, JsonRpcBenchmarks), benchMessageCreation)-_Duration[0]": 695.087294,
+  "TestCaseId(TestSuiteId(jsonrpc, JsonRpcBenchmarks), benchErrorResponse)-_Duration[0]": 1745.334738,
+  "TestCaseId(TestSuiteId(jsonrpc, JsonRpcBenchmarks), benchNotificationProcessing)-_Duration[0]": 1036.245818,
+  "TestCaseId(TestSuiteId(jsonrpc, JsonRpcBenchmarks), benchLargeParameterProcessing)-_Duration[0]": 132332.435189,
+  "TestCaseId(TestSuiteId(jsonrpc, JsonRpcAdvancedBenchmarks), benchComplexRequestGeneration)1_Duration[0]": 3281.376266,
+  "TestCaseId(TestSuiteId(jsonrpc, JsonRpcAdvancedBenchmarks), benchComplexRequestGeneration)10_Duration[0]": 3640.689079,
+  "TestCaseId(TestSuiteId(jsonrpc, JsonRpcAdvancedBenchmarks), benchComplexRequestGeneration)100_Duration[0]": 7356.389641,
+  "TestCaseId(TestSuiteId(jsonrpc, JsonRpcAdvancedBenchmarks), benchWarmupComparison)-_Duration[0]": 1733.687441
+}

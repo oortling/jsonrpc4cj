@@ -1,0 +1,1 @@
+{"apiVersion":2,"testModules":[{"name":"jsonrpc","testPackages":[{"name":"jsonrpc","executeCommand":{"command":"/Users/kieran/code/cangjielsp/json-rpc/target/release/unittest_bin/jsonrpc","args":["--bench","--no-capture-output","--report-path=/Users/kieran/code/cangjielsp/json-rpc/target/release/reports"],"env":{}}}]}]}
