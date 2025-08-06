@@ -12,6 +12,19 @@
 - ✅ 完整的错误处理
 - ✅ 零依赖（仅依赖 Cangjie 标准库）
 
+## 项目结构
+
+```
+json-rpc/
+├── src/
+│   ├── message.cj      # 核心消息类型
+│   ├── parser.cj       # 消息解析器
+│   ├── server.cj       # 服务器实现
+│   └── benchmark.cj     # 单元测试和性能测试
+├── cjpm.toml          # 项目配置
+└── README.md          # 本文档
+```
+
 ## 安装
 
 将此库添加到你的 `cjpm.toml` 依赖中：
@@ -331,52 +344,6 @@ public class JsonRpcParser {
 | -32602 | Invalid params | 无效的方法参数 |
 | -32603 | Internal error | 内部 JSON-RPC 错误 |
 
-## 完整示例
-
-查看并运行内置示例：
-
-```bash
-cd json-rpc
-cjpm run
-```
-
-示例输出：
-```
-=== JSON-RPC Library Test ===
-
-Test 1: Simple add request
-Request: {"jsonrpc": "2.0", "method": "add", "params": [5, 3], "id": 1}
-Response: {"jsonrpc":"2.0","result":8,"id":1}
-
-Test 2: Echo request
-Request: {"jsonrpc": "2.0", "method": "echo", "params": "Hello World", "id": "echo-1"}
-Response: {"jsonrpc":"2.0","result":"Hello World","id":"echo-1"}
-
-Test 3: Log notification
-Notification: {"jsonrpc": "2.0", "method": "log", "params": "This is a log message"}
-LOG: This is a log message
-No response (as expected for notifications)
-
-Test 4: Method not found
-Request: {"jsonrpc": "2.0", "method": "nonexistent", "id": 2}
-Response: {"jsonrpc":"2.0","error":{"code":-32601,"message":"Method not found"},"id":2}
-
-Test 5: Invalid JSON
-Invalid JSON: {"jsonrpc": "2.0", "method": "add", "params": [1, 2
-Response: {"jsonrpc":"2.0","error":{"code":-32700,"message":"Parse error"},"id":null}
-
-Test 6: Batch request
-Batch request: [{"jsonrpc": "2.0", "method": "add", "params": [1, 2], "id": "1"}, {"jsonrpc": "2.0", "method": "echo", "params": "batch test", "id": "2"}, {"jsonrpc": "2.0", "method": "log", "params": "batch notification"}]
-LOG: batch notification
-Batch response: [{"jsonrpc":"2.0","result":3,"id":"1"},{"jsonrpc":"2.0","result":"batch test","id":"2"}]
-
-Test 7: Manual message creation
-Manual request: {"jsonrpc":"2.0","method":"add","params":[10,20],"id":"manual-1"}
-Response: {"jsonrpc":"2.0","result":30,"id":"manual-1"}
-
-=== All tests completed ===
-```
-
 ## 高级用法
 
 ### 自定义错误处理
@@ -466,37 +433,6 @@ cjpm build
 ```
 
 将 `output-type` 设置为 `"static"` 以构建静态库。
-
-### 构建为可执行文件
-
-```bash
-cd json-rpc
-cjpm run
-```
-
-当前配置为可执行文件，运行内置示例。
-
-## 项目结构
-
-```
-json-rpc/
-├── src/
-│   ├── message.cj      # 核心消息类型
-│   ├── parser.cj       # 消息解析器
-│   ├── server.cj       # 服务器实现
-│   ├── package.cj      # 包定义
-│   └── examples.cj     # 使用示例和测试
-├── cjpm.toml          # 项目配置
-└── README.md          # 本文档
-```
-
-## 贡献
-
-欢迎提交 Issue 和 Pull Request！
-
-## 许可证
-
-本项目使用 MIT 许可证。
 
 ## 测试
 
@@ -612,3 +548,11 @@ cjpm bench
 2. **性能测试**: 使用 `cjpm bench` 运行基准测试以验证无性能回归
 3. **代码风格**: 遵循现有的 Cangjie 编码约定
 4. **文档**: 为任何新功能或 API 更改更新 README.md
+
+## 贡献
+
+欢迎提交 Issue 和 Pull Request！
+
+## 许可证
+
+本项目使用 MIT 许可证。
