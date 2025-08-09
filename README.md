@@ -1,558 +1,323 @@
 # JSON-RPC 2.0 Library for Cangjie
 
-一个用 Cangjie 语言实现的完整 JSON-RPC 2.0 协议库，支持请求、响应、通知和批处理操作。
+一个使用仓颉编程语言实现的完整、类型安全的JSON-RPC 2.0协议库，支持请求、响应、通知和批处理操作。
 
-## 特性
+## 项目概述
 
-- ✅ 完全符合 JSON-RPC 2.0 规范
-- ✅ 支持请求 (Request)、响应 (Response) 和通知 (Notification)
-- ✅ 支持批处理请求 (Batch Requests)
-- ✅ 类型安全的消息解析和序列化
-- ✅ 可扩展的方法处理器系统
-- ✅ 完整的错误处理
-- ✅ 零依赖（仅依赖 Cangjie 标准库）
+这是一个JSON-RPC 2.0库实现，使用仓颉编程语言编写。它提供了完整的、类型安全的JSON-RPC协议实现，支持请求、响应、通知和批处理操作。
 
-## 项目结构
+### 主要特性
 
-```
-json-rpc/
-├── src/
-│   ├── message.cj      # 核心消息类型
-│   ├── parser.cj       # 消息解析器
-│   ├── server.cj       # 服务器实现
-│   └── benchmark.cj     # 单元测试和性能测试
-├── cjpm.toml          # 项目配置
-└── README.md          # 本文档
-```
-
-## 安装
-
-将此库添加到你的 `cjpm.toml` 依赖中：
-
-```toml
-[dependencies]
-jsonrpc = { path = "../json-rpc" }
-```
+- ✅ **完整的JSON-RPC 2.0协议支持** - 严格遵循JSON-RPC 2.0规范
+- ✅ **类型安全** - 使用仓颉的类型系统确保运行时安全
+- ✅ **模块化架构** - 清晰分离的核心组件和接口
+- ✅ **批处理支持** - 完整的批量请求和响应处理
+- ✅ **扩展性** - 基于接口的设计允许自定义处理器实现
+- ✅ **完整测试覆盖** - 59个单元测试 + 23个性能基准测试
+- ✅ **高性能** - 优化的序列化和解析性能
 
 ## 快速开始
 
-### 1. 创建服务器
+### 安装和构建
+
+```bash
+# 构建项目
+cjpm build
+
+# 运行测试
+cjpm test
+
+# 运行性能基准测试
+cjpm bench
+
+# 清理构建文件
+cjpm clean
+```
+
+### 基本使用示例
+
+#### 1. 创建服务器
 
 ```cangjie
-import jsonrpc.*
+import jsonrpc.server.*
+import jsonrpc.core.*
 import stdx.encoding.json.*
 
 // 创建处理器
 let handler = SimpleJsonRpcHandler()
 
-// 注册方法
-handler.registerMethod("add", addNumbers)
-handler.registerMethod("echo", echoValue) 
-handler.registerNotification("log", logMessage)
+// 注册方法处理器
+let echoHandler: RequestHandler = { params =>
+    match (params) {
+        case Some(value) => JsonRpcResult.Success(value)
+        case None => JsonRpcResult.Success(JsonString("empty"))
+    }
+}
+handler.registerMethod("echo", echoHandler)
 
 // 创建服务器
 let server = JsonRpcServer(handler)
+
+// 启动服务器
+match (server.start()) {
+    case JsonRpcResult.Success(_) => println("服务器已启动")
+    case JsonRpcResult.Error(err) => println("启动失败: ${err}")
+}
 ```
 
-### 2. 实现方法处理器
+#### 2. 处理请求
 
 ```cangjie
-// 加法方法
-func addNumbers(params: Option<JsonValue>): JsonValue {
-    match (params) {
-        case Some(p) => 
-            if (let JsonKind.JsArray <- p.kind()) {
-                let array = p.asArray()
-                if (array.size() == 2) {
-                    match (array.get(0)) {
-                        case Some(a) => 
-                            if (let JsonKind.JsInt <- a.kind() || let JsonKind.JsFloat <- a.kind()) {
-                                match (array.get(1)) {
-                                    case Some(b) => 
-                                        if (let JsonKind.JsInt <- b.kind() || let JsonKind.JsFloat <- b.kind()) {
-                                            let aVal = if (let JsonKind.JsInt <- a.kind()) { a.asInt().getValue() } else { Int64(a.asFloat().getValue()) }
-                                            let bVal = if (let JsonKind.JsInt <- b.kind()) { b.asInt().getValue() } else { Int64(b.asFloat().getValue()) }
-                                            return JsonInt(aVal + bVal)
-                                        }
-                                    case _ => ()
-                                }
-                            }
-                        case _ => ()
-                    }
-                }
-            }
-        case _ => ()
-    }
-    throw Exception("Invalid parameters for add method")
-}
-
-// Echo 方法
-func echoValue(params: Option<JsonValue>): JsonValue {
-    match (params) {
-        case Some(p) => p
-        case None => JsonNull()
-    }
-}
-
-// 日志通知处理器
-func logMessage(params: Option<JsonValue>): Unit {
-    match (params) {
-        case Some(p) => 
-            if (let JsonKind.JsString <- p.kind()) {
-                println("LOG: ${p.asString().getValue()}")
-            }
-        case _ => ()
-    }
+// 处理JSON-RPC请求
+let requestJson = '{"jsonrpc":"2.0","method":"echo","params":"hello","id":"1"}'
+match (server.processMessage(requestJson)) {
+    case JsonRpcResult.Success(Some(response)) => println("响应: ${response}")
+    case JsonRpcResult.Success(None) => println("处理通知消息")
+    case JsonRpcResult.Error(err) => println("处理错误: ${err}")
 }
 ```
 
-### 3. 处理消息
+#### 3. 批处理请求
 
 ```cangjie
-// 处理单个消息
-let jsonRequest = "{\"jsonrpc\": \"2.0\", \"method\": \"add\", \"params\": [5, 3], \"id\": 1}"
-match (server.processMessage(jsonRequest)) {
-    case Some(response) => println("Response: ${response}")
-    case None => println("No response (notification)")
-}
-
-// 处理批处理消息
-let batchRequest = "[{\"jsonrpc\": \"2.0\", \"method\": \"add\", \"params\": [1, 2], \"id\": \"1\"}, {\"jsonrpc\": \"2.0\", \"method\": \"echo\", \"params\": \"test\", \"id\": \"2\"}]"
-match (server.processBatchMessage(batchRequest)) {
-    case Some(response) => println("Batch response: ${response}")
-    case None => ()
+// 处理批量请求
+let batchJson = '[
+    {"jsonrpc":"2.0","method":"echo","params":"hello","id":"1"},
+    {"jsonrpc":"2.0","method":"echo","params":"world","id":"2"}
+]'
+match (server.processBatchMessage(batchJson)) {
+    case JsonRpcResult.Success(responses) => println("批量响应: ${responses}")
+    case JsonRpcResult.Error(err) => println("批处理错误: ${err}")
 }
 ```
 
-## API 参考
+## 架构设计
 
-### 核心消息类型
+### 核心组件
 
-#### RequestId
+项目采用模块化架构，具有完整的测试覆盖：
 
-表示请求 ID，可以是字符串、数字或 null：
+#### `src/core/` - 核心消息类型和测试
 
-```cangjie
-public enum RequestId <: ToString {
-    | StringId(String)    // 字符串 ID
-    | NumberId(Int64)     // 数字 ID  
-    | NullId              // null ID
+**实现**: `src/core/message.cj`
+包含JSON-RPC 2.0的基础消息结构：
+- `RequestId` 枚举 - 处理字符串、数字或null类型的ID
+- `JsonRpcRequest` 结构 - 带有方法、参数和ID的请求消息
+- `JsonRpcResponse` 结构 - 带有结果或错误的响应消息
+- `JsonRpcNotification` 结构 - 通知消息（无ID）
+- `JsonRpcError` 结构 - 标准化错误对象
 
-    public func toString(): String
-    public func toJsonValue(): JsonValue
-    public static func from(json: JsonValue): Option<RequestId>
-}
-```
+**测试**: `src/core/message_test.cj` (18个测试用例)
+全面的单元测试，覆盖所有核心消息功能。
 
-#### JsonRpcRequest
+#### `src/codec/` - 消息解析和验证
 
-JSON-RPC 请求消息：
+**实现**: `src/codec/parser.cj`
+中心解析逻辑：
+- `JsonRpcParser` 类 - 严格遵循JSON-RPC 2.0协议的主解析器
+- `JsonRpcMessage` 枚举 - 所有消息类型的判别联合
+- `ParseResult` 枚举 - 类型安全的解析结果
+- 标准错误响应的静态工厂方法（-32700至-32603）
 
-```cangjie
-public struct JsonRpcRequest {
-    public let jsonrpc: String = "2.0"
-    public let method: String
-    public let params: Option<JsonValue>
-    public let id: RequestId
+**测试**: `src/codec/parser_test.cj` (20个测试用例)
+广泛的解析、验证和错误处理测试。
 
-    // 创建请求
-    public init(id: RequestId, method: String, params!: Option<JsonValue> = None)
-    
-    // 转换方法
-    public func toJsonValue(): JsonValue
-    public func toString(): String
-    public static func from(json: JsonValue): Option<JsonRpcRequest>
-}
+#### `src/server/` - 服务器实现
 
-// 使用示例
-let request = JsonRpcRequest(
-    RequestId.StringId("req-1"),
-    "methodName",
-    params: Some(JsonString("parameter"))
-)
-```
+**实现**: `src/server/server.cj`
+服务器基础设施：
+- `JsonRpcHandler` 接口 - 定义请求/通知处理
+- `SimpleJsonRpcHandler` 类 - 基于HashMap的方法路由
+- `JsonRpcServer` 类 - 支持单一和批量消息处理的主服务器
+- 支持通过函数引用进行方法注册
+- 全面的错误处理和响应生成
 
-#### JsonRpcResponse
+**测试**: `src/server/server_test.cj` (21个测试用例)
+完整的服务器功能、处理器注册和消息处理测试。
 
-JSON-RPC 响应消息：
+#### `src/benchmark/` - 性能测试
 
-```cangjie
-public struct JsonRpcResponse {
-    public let jsonrpc: String = "2.0"
-    public let result: Option<JsonValue>
-    public let error: Option<JsonRpcError>
-    public let id: RequestId
+**实现**: `src/benchmark/benchmark.cj`
+使用仓颉`@Bench`宏的综合性能测试套件，涵盖：
+- 所有类型的消息序列化性能
+- 各种JSON-RPC消息格式的解析性能
+- 服务器吞吐量和处理能力
+- 处理器注册和查找性能
+- 错误处理和恢复性能
 
-    public init(id: RequestId, result!: Option<JsonValue> = None, error!: Option<JsonRpcError> = None)
-    public func toJsonValue(): JsonValue
-    public func toString(): String
-    public static func from(json: JsonValue): Option<JsonRpcResponse>
-}
-```
+### 设计模式
 
-#### JsonRpcNotification
-
-JSON-RPC 通知消息（无 ID）：
-
-```cangjie
-public struct JsonRpcNotification {
-    public let jsonrpc: String = "2.0"
-    public let method: String
-    public let params: Option<JsonValue>
-
-    public init(method: String, params!: Option<JsonValue> = None)
-    public func toJsonValue(): JsonValue
-    public func toString(): String
-    public static func from(json: JsonValue): Option<JsonRpcNotification>
-}
-```
-
-#### JsonRpcError
-
-JSON-RPC 错误对象：
-
-```cangjie
-public struct JsonRpcError {
-    public let code: Int64
-    public let message: String
-    public let data: Option<JsonValue>
-
-    public init(code: Int64, message: String, data!: Option<JsonValue> = None)
-    public func toJsonValue(): JsonValue
-    public static func from(json: JsonValue): Option<JsonRpcError>
-}
-```
-
-### 服务器组件
-
-#### JsonRpcHandler 接口
-
-定义方法处理器接口：
-
-```cangjie
-public interface JsonRpcHandler {
-    // 处理请求并返回响应
-    func handleRequest(request: JsonRpcRequest): JsonRpcResponse
-    
-    // 处理通知（无响应）
-    func handleNotification(notification: JsonRpcNotification): Unit
-}
-```
-
-#### SimpleJsonRpcHandler
-
-简单的基于 HashMap 的处理器实现：
-
-```cangjie
-public class SimpleJsonRpcHandler <: JsonRpcHandler {
-    public init()
-    
-    // 注册请求方法处理器
-    public func registerMethod(method: String, handler: (Option<JsonValue>) -> JsonValue): Unit
-    
-    // 注册通知方法处理器  
-    public func registerNotification(method: String, handler: (Option<JsonValue>) -> Unit): Unit
-    
-    public func handleRequest(request: JsonRpcRequest): JsonRpcResponse
-    public func handleNotification(notification: JsonRpcNotification): Unit
-}
-```
-
-#### JsonRpcServer
-
-主服务器类：
-
-```cangjie
-public class JsonRpcServer {
-    public init(handler: JsonRpcHandler)
-    
-    // 处理单个消息
-    public func processMessage(jsonStr: String): Option<String>
-    
-    // 处理批处理消息
-    public func processBatchMessage(jsonStr: String): Option<String>
-}
-```
-
-### 消息解析
-
-#### JsonRpcMessage 枚举
-
-表示任何 JSON-RPC 消息：
-
-```cangjie
-public enum JsonRpcMessage {
-    | Request(JsonRpcRequest)
-    | Response(JsonRpcResponse) 
-    | Notification(JsonRpcNotification)
-
-    public func toString(): String
-    public func toJsonValue(): JsonValue
-}
-```
-
-#### ParseResult 枚举
-
-解析结果：
-
-```cangjie
-public enum ParseResult {
-    | Success(JsonRpcMessage)
-    | ParseError(String)
-    | InvalidMessage(String)
-
-    public func isSuccess(): Bool
-    public func getMessage(): Option<JsonRpcMessage>
-    public func getError(): Option<String>
-}
-```
-
-#### JsonRpcParser
-
-消息解析和工具方法：
-
-```cangjie
-public class JsonRpcParser {
-    public init()
-    
-    // 解析 JSON-RPC 消息
-    public func parse(jsonStr: String): ParseResult
-    public func parseFromJsonValue(json: JsonValue): ParseResult
-    
-    // 创建标准响应
-    public static func createSuccessResponse(result: JsonValue, id: RequestId): JsonRpcResponse
-    public static func createErrorResponse(error: JsonRpcError, id: RequestId): JsonRpcResponse
-    
-    // 创建标准错误响应
-    public static func createMethodNotFoundResponse(id: RequestId): JsonRpcResponse
-    public static func createInvalidParamsResponse(id: RequestId): JsonRpcResponse
-    public static func createInternalErrorResponse(id: RequestId, message!: String = "Internal error"): JsonRpcResponse
-    public static func createParseErrorResponse(): JsonRpcResponse
-    public static func createInvalidRequestResponse(): JsonRpcResponse
-}
-```
-
-## 错误代码
-
-库支持标准的 JSON-RPC 2.0 错误代码：
-
-| 代码 | 消息 | 含义 |
-|------|------|------|
-| -32700 | Parse error | 无效 JSON |
-| -32600 | Invalid Request | JSON-RPC 请求无效 |
-| -32601 | Method not found | 方法不存在 |
-| -32602 | Invalid params | 无效的方法参数 |
-| -32603 | Internal error | 内部 JSON-RPC 错误 |
-
-## 高级用法
-
-### 自定义错误处理
-
-```cangjie
-// 创建自定义错误
-let customError = JsonRpcError(-32001, "Custom application error", data: Some(JsonString("Additional info")))
-let errorResponse = JsonRpcParser.createErrorResponse(customError, RequestId.StringId("req-1"))
-```
-
-### 复杂参数处理
-
-```cangjie
-func processComplexParams(params: Option<JsonValue>): JsonValue {
-    match (params) {
-        case Some(p) => 
-            if (let JsonKind.JsObject <- p.kind()) {
-                let obj = p.asObject()
-                let fields = obj.getFields()
-                // 处理对象参数
-                match (fields.get("name")) {
-                    case Some(nameValue) => 
-                        if (let JsonKind.JsString <- nameValue.kind()) {
-                            let name = nameValue.asString().getValue()
-                            return JsonString("Hello, ${name}!")
-                        }
-                    case None => ()
-                }
-            } else if (let JsonKind.JsArray <- p.kind()) {
-                let array = p.asArray()
-                // 处理数组参数
-                return JsonInt(Int64(array.size()))
-            }
-        case _ => throw Exception("Missing parameters")
-    }
-    throw Exception("Invalid parameter format")
-}
-```
-
-### 自定义处理器
-
-通过继承 `JsonRpcHandler` 接口实现自定义处理逻辑：
-
-```cangjie
-class LoggingJsonRpcHandler <: JsonRpcHandler {
-    let baseHandler: JsonRpcHandler
-    
-    public init(baseHandler: JsonRpcHandler) {
-        this.baseHandler = baseHandler
-    }
-    
-    public func handleRequest(request: JsonRpcRequest): JsonRpcResponse {
-        // 预处理
-        println("Processing request: ${request.method}")
-        
-        let response = try {
-            baseHandler.handleRequest(request)
-        } catch (e: Exception) {
-            JsonRpcParser.createInternalErrorResponse(request.id, message: "Handler error: ${e}")
-        }
-        
-        // 后处理
-        println("Request completed: ${request.method}")
-        
-        return response
-    }
-    
-    public func handleNotification(notification: JsonRpcNotification): Unit {
-        println("Processing notification: ${notification.method}")
-        baseHandler.handleNotification(notification)
-    }
-}
-
-// 使用
-let baseHandler = SimpleJsonRpcHandler()
-let loggingHandler = LoggingJsonRpcHandler(baseHandler)
-let server = JsonRpcServer(loggingHandler)
-```
-
-## 构建
-
-### 构建为静态库
-
-```bash
-cd json-rpc
-cjpm build
-```
-
-将 `output-type` 设置为 `"static"` 以构建静态库。
+1. **类型安全**: 广泛使用Option类型和模式匹配来消除空指针错误
+2. **协议合规**: 严格遵循JSON-RPC 2.0规范，进行适当验证
+3. **错误处理**: 完整的错误分类，支持标准错误码和自定义错误
+4. **扩展性**: 基于接口的设计允许自定义处理器实现
+5. **批处理**: 完全支持JSON-RPC 2.0规范中的批量请求
 
 ## 测试
 
-本项目包含完整的单元测试和性能基准测试，使用 Cangjie 单元测试框架。
+### 测试覆盖
 
-### 单元测试
+项目拥有完整的测试套件，包括单元测试和性能基准测试：
 
-测试套件包含三个主要的测试类：
+#### 单元测试 (59个测试用例)
 
-#### JsonRpcHelperTests
-测试核心辅助函数：
-- ✅ `testAddNumbers` - 基本加法功能
-- ✅ `testAddNumbersWithFloat` - 浮点参数处理
-- ✅ `testAddNumbersInvalidParams` - 无效输入错误处理
-- ✅ `testEchoValue` - Echo 功能
-- ✅ `testEchoValueNone` - 空参数处理
-- ✅ `testLogMessage` - 日志功能
-- ✅ `testLogMessageInvalidParam` - 无效日志参数处理
+**核心消息类型测试** - `src/core/message_test.cj` (18个测试用例):
+- RequestIdTests (6个测试用例) - 字符串、数字、null ID的创建和序列化
+- JsonRpcRequestTests (4个测试用例) - 请求消息创建、参数处理、验证
+- JsonRpcResponseTests (3个测试用例) - 成功和错误响应处理
+- JsonRpcNotificationTests (3个测试用例) - 通知消息处理
+- JsonRpcMessageTests (2个测试用例) - 消息类型枚举和序列化
 
-#### JsonRpcServerTests
-测试服务器功能：
-- ✅ `testSimpleAddRequest` - 基本请求处理
-- ✅ `testEchoRequest` - Echo 请求处理
-- ✅ `testNotification` - 通知处理（无响应）
-- ✅ `testMethodNotFound` - 未知方法错误处理
-- ✅ `testInvalidJson` - JSON 解析错误处理
-- ✅ `testManualMessageCreation` - 手动消息对象创建
+**编解码器测试** - `src/codec/parser_test.cj` (20个测试用例):
+- ParserConfigTests (2个测试用例) - 解析器配置
+- JsonRpcParserTests (10个测试用例) - 各种消息类型解析和错误处理
+- JsonRpcParserFactoryTests (5个测试用例) - 标准错误响应创建
+- JsonRpcParserValidationTests (3个测试用例) - 消息验证逻辑
 
-#### JsonRpcBatchTests
-测试批处理功能：
-- ✅ `testBatchRequest` - 单个批次中的多个请求
-- ✅ `testEmptyBatchRequest` - 空批次错误处理
-- ✅ `testBatchWithOnlyNotifications` - 仅通知的批次
+**服务器实现测试** - `src/server/server_test.cj` (21个测试用例):
+- ServerConfigTests (2个测试用例) - 服务器配置
+- ServerStatsTests (2个测试用例) - 统计信息
+- SimpleJsonRpcHandlerTests (5个测试用例) - 处理器注册和调用
+- JsonRpcServerTests (9个测试用例) - 完整服务器功能
+- CompositeJsonRpcHandlerTests (3个测试用例) - 复合处理器功能
 
-### 运行单元测试
+#### 性能基准测试 (23个基准测试)
+
+**消息序列化基准测试**:
+- 请求序列化性能（基本和带参数）
+- 响应和错误响应序列化性能
+- 通知序列化性能
+
+**消息解析基准测试**:
+- 各种JSON-RPC消息类型的解析性能
+- 批量请求解析性能
+
+**服务器性能基准测试**:
+- 简单请求和计算请求处理性能
+- 通知和无效请求处理性能
+- 批量请求处理性能
+
+**处理器基准测试**:
+- 方法注册和查找性能
+- 未知方法查找性能
+- 支持方法列表获取性能
+
+**错误处理基准测试**:
+- 标准错误和自定义错误创建性能
+- 错误序列化和响应创建性能
+
+### 运行测试
 
 ```bash
-cd json-rpc
+# 运行所有单元测试
 cjpm test
-```
 
-**测试结果总结：**
-- **总测试用例**: 16
-- **通过**: 16 ✅
-- **失败**: 0 ❌
-- **跳过**: 0 ⏭️
-
-### 基准测试
-
-性能基准测试在各种负载下测试关键操作：
-
-#### JsonRpcBenchmarks
-核心性能基准测试：
-
-- **benchSimpleAddition** - 原始加法函数性能
-- **benchEchoOperation** - Echo 操作吞吐量
-- **benchJsonParsing** - JSON 解析和处理速度
-- **benchMultipleRequests** - 批量请求处理（10/100/1000 个请求）
-- **benchBatchProcessing** - 批处理请求性能（5/10/50 个批次）
-- **benchMessageCreation** - 消息对象创建开销
-- **benchErrorResponse** - 错误处理性能
-- **benchNotificationProcessing** - 通知处理速度
-- **benchLargeParameterProcessing** - 大负载处理（1000 元素数组）
-
-#### JsonRpcAdvancedBenchmarks
-高级性能场景：
-
-- **benchComplexRequestGeneration** - 动态请求生成，变化复杂度
-- **benchWarmupComparison** - 不同预热周期的性能一致性
-
-### 运行基准测试
-
-```bash
-cd json-rpc
+# 运行性能基准测试
 cjpm bench
+
+# 查看详细的测试报告
+cjpm test --verbose
+
+# 生成HTML性能报告
+cjpm bench --report-format=html
+
+# 导出性能数据为CSV
+cjpm bench --report-format=csv-raw
 ```
 
-基准测试使用参数化测试策略，在不同规模和场景下测量性能，为生产部署决策提供全面的性能分析。
+### 测试结果
 
-### 基准测试特性
+- **单元测试**: 59/59 通过 ✅
+- **性能测试**: 23/23 通过 ✅
+- **构建状态**: 成功 ✅
+- **协议合规**: JSON-RPC 2.0完全兼容 ✅
 
-- **基于策略的测试**: 不同数据大小的参数化测试
-- **性能测量**: 精确的时间和吞吐量指标
-- **规模分析**: 从小（10）到大（1000）请求量的性能测试
-- **内存优化**: 测试大参数处理而无内存泄漏
-- **错误路径性能**: 基准测试错误处理速度
-- **批处理优化**: 测量批处理效率 vs 单独请求
+## API 参考
 
-### 测试命令汇总
+完整的API文档请参考 [docs/api-reference.md](docs/api-reference.md)
 
-| 命令 | 描述 |
-|------|------|
-| `cjpm test` | 运行所有单元测试 |
-| `cjpm bench` | 运行性能基准测试 |
-| `cjpm build` | 构建项目 |
-| `cjpm run` | 运行示例程序 |
+### 核心消息类型
 
-### 性能特征
+- `RequestId` - JSON-RPC请求标识符（字符串、数字或null）
+- `JsonRpcRequest` - JSON-RPC请求消息
+- `JsonRpcResponse` - JSON-RPC响应消息
+- `JsonRpcNotification` - JSON-RPC通知消息（无ID）
+- `JsonRpcError` - 标准化错误对象
 
-基于基准测试结果，该库表现出：
+### 服务器组件
 
-- **高吞吐量**: 高效处理每个批次的多个请求
-- **低延迟**: 简单操作的最小开销
-- **可扩展**: 在不同请求量下性能保持一致
-- **内存高效**: 处理大参数而无过度分配
-- **错误性能**: 无效请求的快速错误路径处理
+- `JsonRpcHandler` - 处理器接口
+- `SimpleJsonRpcHandler` - 简单处理器实现
+- `JsonRpcServer` - 主服务器类
+- `CompositeJsonRpcHandler` - 复合处理器
 
-## 贡献指南
+### 解析和序列化
 
-在为该项目贡献时：
+- `JsonRpcParser` - 消息解析器
+- `JsonRpcMessage` - 消息类型枚举
+- `ParseResult` - 解析结果枚举
 
-1. **运行测试**: 使用 `cjpm test` 确保所有单元测试通过
-2. **性能测试**: 使用 `cjpm bench` 运行基准测试以验证无性能回归
-3. **代码风格**: 遵循现有的 Cangjie 编码约定
-4. **文档**: 为任何新功能或 API 更改更新 README.md
+## 依赖项
 
-## 贡献
+- **核心依赖**: `stdx.encoding.json` 用于JSON处理
+- **集合类**: `std.collection.HashMap` 和 `ArrayList` 用于数据结构
+- **扩展库**: 使用位于 `third_party/stdx/` 的仓颉扩展标准库
 
-欢迎提交 Issue 和 Pull Request！
+扩展库提供预编译的二进制文件和头文件：
+- JSON编解码 (`stdx.encoding.json`)
+- HTTP网络 (`stdx.net.http`)
+- 加密功能 (`stdx.crypto`)
+- 增强测试功能 (`stdx.unittest`)
+
+## 语言特性
+
+### 使用的仓颉语言特性
+
+1. **模式匹配**: 广泛使用`match`语句进行类型判别
+2. **Option类型**: 使用`Option<T>`和`Some/None`模式安全处理空值
+3. **带数据的枚举**: 如`RequestId`和`JsonRpcMessage`等丰富的枚举类型
+4. **接口和类**: 使用`JsonRpcHandler`接口实现清晰的关注点分离
+5. **异常处理**: 使用`try/catch`块进行适当的错误传播
+6. **函数类型**: 方法处理器使用一等函数`(Option<JsonValue>) -> JsonValue`
+
+### 错误处理策略
+
+库实现了多层错误处理方法：
+- **解析级别**: `ParseResult`枚举捕获JSON和协议错误
+- **协议级别**: 标准JSON-RPC错误码和适当的错误对象
+- **应用级别**: 方法处理器中的异常处理和错误响应生成
+- **批处理级别**: 批处理内单个消息错误隔离
+
+## 开发工作流
+
+在这个代码库上工作时：
+
+1. **添加新方法**: 通过`SimpleJsonRpcHandler.registerMethod()`注册处理器
+2. **自定义处理器**: 为复杂路由实现`JsonRpcHandler`接口
+3. **测试更改**: 始终运行`cjpm test`确保所有59个测试用例通过
+4. **性能影响**: 使用`cjpm bench`验证没有性能回归
+5. **协议合规**: 确保所有更改保持JSON-RPC 2.0规范合规
+
+### 代码质量标准
+
+- 所有新功能必须包含相应的单元测试
+- 性能关键代码应包含基准测试
+- 使用仓颉惯用法：模式匹配、Option类型、适当的错误处理
+- 遵循既定的命名约定和代码组织
+- 为公共API维护全面的文档
 
 ## 许可证
 
-本项目使用 MIT 许可证。
+本项目基于MIT许可证开源。
+
+## 贡献
+
+欢迎贡献！请确保：
+1. 所有测试通过
+2. 遵循代码风格指南
+3. 为新功能添加测试
+4. 更新相关文档
+
+---
+
+这个库专为在大型仓颉语言服务器或基于RPC的应用程序中用作依赖项而设计。

@@ -1,5 +1,0 @@
-Case,Args,Median,Err,Err%,Mean,Unit,Measurement
-"benchComplexRequestGeneration","1","3239.276583","29.704367","0.9","3281.376266","ns","Duration"
-"benchComplexRequestGeneration","10","3631.031438","66.599969","1.8","3640.689079","ns","Duration"
-"benchComplexRequestGeneration","100","7319.669659","161.033973","2.2","7356.389641","ns","Duration"
-"benchWarmupComparison",,"1713.266324","15.715855","0.9","1733.687441","ns","Duration"

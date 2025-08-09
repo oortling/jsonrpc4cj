@@ -1,14 +1,62 @@
 {
   "packageInformation": {
+    "jsonrpc.utils": {
+      "rootPackageName": "jsonrpc",
+      "fileNameHash": "-9172377105340817017",
+      "timeStamp": 1754687772,
+      "isBuilt": true,
+      "exeName": "",
+      "hasSubPkgs": true
+    },
     "jsonrpc": {
       "rootPackageName": "jsonrpc",
-      "fileNameHash": "2358707671734483125",
-      "timeStamp": 1754488895,
+      "fileNameHash": "-1386834172580777780",
+      "timeStamp": 1754688513,
+      "isBuilt": true,
+      "exeName": "main",
+      "hasSubPkgs": true
+    },
+    "jsonrpc.benchmark": {
+      "rootPackageName": "jsonrpc",
+      "fileNameHash": "-3607657773592974383",
+      "timeStamp": 1754718274,
+      "isBuilt": true,
+      "exeName": "",
+      "hasSubPkgs": true
+    },
+    "jsonrpc.transport": {
+      "rootPackageName": "jsonrpc",
+      "fileNameHash": "-3035026589974974988",
+      "timeStamp": 1754687739,
+      "isBuilt": true,
+      "exeName": "",
+      "hasSubPkgs": true
+    },
+    "jsonrpc.core": {
+      "rootPackageName": "jsonrpc",
+      "fileNameHash": "4812563924983671147",
+      "timeStamp": 1754717622,
+      "isBuilt": true,
+      "exeName": "",
+      "hasSubPkgs": true
+    },
+    "jsonrpc.server": {
+      "rootPackageName": "jsonrpc",
+      "fileNameHash": "-1538620724828551205",
+      "timeStamp": 1754717655,
+      "isBuilt": true,
+      "exeName": "",
+      "hasSubPkgs": true
+    },
+    "jsonrpc.codec": {
+      "rootPackageName": "jsonrpc",
+      "fileNameHash": "7187883770807130373",
+      "timeStamp": 1754717631,
       "isBuilt": true,
       "exeName": "",
       "hasSubPkgs": true
     }
   },
-  "jsonHash": "-310457908430909203",
+  "jsonHash": "-8458992367219190673",
   "rootPackageName": "jsonrpc"
 }

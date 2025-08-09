@@ -3,8 +3,8 @@
     {
       "rootPackageName": "jsonrpc",
       "modulePath": ".",
-      "packagePath": "/Users/kieran/code/cangjielsp/json-rpc/src",
-      "fullName": "jsonrpc",
+      "packagePath": "/Users/kieran/code/cangjielsp/json-rpc/src/core",
+      "fullName": "jsonrpc.core",
       "isMacroPackage": false,
       "output-type": "static",
       "compile-option": "",
@@ -17,6 +17,173 @@
       ],
       "std-requires": [
         "std.collection",
+        "std.time",
+        "std.unittest",
+        "std.unittest.testmacro"
+      ],
+      "c_libs": {},
+      "hasTestFiles": true,
+      "hasProdFiles": true,
+      "hasTestsInProdFiles": true,
+      "accessLevel": "public"
+    },
+    {
+      "rootPackageName": "jsonrpc",
+      "modulePath": ".",
+      "packagePath": "/Users/kieran/code/cangjielsp/json-rpc/src/codec",
+      "fullName": "jsonrpc.codec",
+      "isMacroPackage": false,
+      "output-type": "static",
+      "compile-option": "",
+      "native-compile-option": "",
+      "customized-option": {},
+      "link-option": "",
+      "native-link-option": "",
+      "requires": [
+        "jsonrpc.core",
+        "stdx.encoding.json"
+      ],
+      "std-requires": [
+        "std.collection",
+        "std.unittest",
+        "std.unittest.testmacro"
+      ],
+      "c_libs": {},
+      "hasTestFiles": true,
+      "hasProdFiles": true,
+      "hasTestsInProdFiles": true,
+      "accessLevel": "public"
+    },
+    {
+      "rootPackageName": "jsonrpc",
+      "modulePath": ".",
+      "packagePath": "/Users/kieran/code/cangjielsp/json-rpc/src/transport",
+      "fullName": "jsonrpc.transport",
+      "isMacroPackage": false,
+      "output-type": "static",
+      "compile-option": "",
+      "native-compile-option": "",
+      "customized-option": {},
+      "link-option": "",
+      "native-link-option": "",
+      "requires": [
+        "jsonrpc.core"
+      ],
+      "std-requires": [
+        "std.collection",
+        "std.io",
+        "std.time"
+      ],
+      "c_libs": {},
+      "hasTestFiles": false,
+      "hasProdFiles": true,
+      "hasTestsInProdFiles": false,
+      "accessLevel": "public"
+    },
+    {
+      "rootPackageName": "jsonrpc",
+      "modulePath": ".",
+      "packagePath": "/Users/kieran/code/cangjielsp/json-rpc/src/utils",
+      "fullName": "jsonrpc.utils",
+      "isMacroPackage": false,
+      "output-type": "static",
+      "compile-option": "",
+      "native-compile-option": "",
+      "customized-option": {},
+      "link-option": "",
+      "native-link-option": "",
+      "requires": [
+        "jsonrpc.core",
+        "stdx.encoding.json"
+      ],
+      "std-requires": [
+        "std.collection",
+        "std.time"
+      ],
+      "c_libs": {},
+      "hasTestFiles": false,
+      "hasProdFiles": true,
+      "hasTestsInProdFiles": false,
+      "accessLevel": "public"
+    },
+    {
+      "rootPackageName": "jsonrpc",
+      "modulePath": ".",
+      "packagePath": "/Users/kieran/code/cangjielsp/json-rpc/src/server",
+      "fullName": "jsonrpc.server",
+      "isMacroPackage": false,
+      "output-type": "static",
+      "compile-option": "",
+      "native-compile-option": "",
+      "customized-option": {},
+      "link-option": "",
+      "native-link-option": "",
+      "requires": [
+        "jsonrpc.codec",
+        "jsonrpc.core",
+        "jsonrpc.transport",
+        "stdx.encoding.json"
+      ],
+      "std-requires": [
+        "std.collection",
+        "std.time",
+        "std.unittest",
+        "std.unittest.testmacro"
+      ],
+      "c_libs": {},
+      "hasTestFiles": true,
+      "hasProdFiles": true,
+      "hasTestsInProdFiles": true,
+      "accessLevel": "public"
+    },
+    {
+      "rootPackageName": "jsonrpc",
+      "modulePath": ".",
+      "packagePath": "/Users/kieran/code/cangjielsp/json-rpc/src",
+      "fullName": "jsonrpc",
+      "isMacroPackage": false,
+      "output-type": "executable",
+      "compile-option": "",
+      "native-compile-option": "",
+      "customized-option": {},
+      "link-option": "",
+      "native-link-option": "",
+      "requires": [
+        "jsonrpc.core",
+        "jsonrpc.server",
+        "jsonrpc.transport",
+        "stdx.encoding.json"
+      ],
+      "std-requires": [
+        "std.collection"
+      ],
+      "c_libs": {},
+      "hasTestFiles": false,
+      "hasProdFiles": true,
+      "hasTestsInProdFiles": false,
+      "accessLevel": "public"
+    },
+    {
+      "rootPackageName": "jsonrpc",
+      "modulePath": ".",
+      "packagePath": "/Users/kieran/code/cangjielsp/json-rpc/src/benchmark",
+      "fullName": "jsonrpc.benchmark",
+      "isMacroPackage": false,
+      "output-type": "static",
+      "compile-option": "",
+      "native-compile-option": "",
+      "customized-option": {},
+      "link-option": "",
+      "native-link-option": "",
+      "requires": [
+        "jsonrpc.codec",
+        "jsonrpc.core",
+        "jsonrpc.server",
+        "jsonrpc.transport",
+        "stdx.encoding.json"
+      ],
+      "std-requires": [
+        "std.time",
         "std.unittest",
         "std.unittest.testmacro"
       ],
@@ -37,8 +204,8 @@
             "std.collection",
             "std.io"
           ],
-          "cjPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static",
-          "libPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static/stdx",
+          "cjPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static",
+          "libPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static/stdx",
           "libName": "stdx.compress.zlib"
         },
         "stdx.encoding.json": {
@@ -50,37 +217,17 @@
             "std.collection",
             "std.convert"
           ],
-          "cjPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static",
-          "libPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static/stdx",
+          "cjPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static",
+          "libPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static/stdx",
           "libName": "stdx.encoding.json"
         },
         "stdx.aspectCJ": {
           "isMacroPackage": false,
           "requires": [],
           "std-requires": [],
-          "cjPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static",
-          "libPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static/stdx",
+          "cjPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static",
+          "libPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static/stdx",
           "libName": "stdx.aspectCJ"
-        },
-        "stdx.log": {
-          "isMacroPackage": false,
-          "requires": [],
-          "std-requires": [
-            "std.collection",
-            "std.sync",
-            "std.time"
-          ],
-          "cjPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static",
-          "libPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static/stdx",
-          "libName": "stdx.log"
-        },
-        "stdx.encoding.hex": {
-          "isMacroPackage": false,
-          "requires": [],
-          "std-requires": [],
-          "cjPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static",
-          "libPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static/stdx",
-          "libName": "stdx.encoding.hex"
         },
         "stdx.encoding.json.stream": {
           "isMacroPackage": false,
@@ -92,9 +239,17 @@
             "std.math.numeric",
             "std.time"
           ],
-          "cjPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static",
-          "libPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static/stdx",
+          "cjPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static",
+          "libPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static/stdx",
           "libName": "stdx.encoding.json.stream"
+        },
+        "stdx.compress": {
+          "isMacroPackage": false,
+          "requires": [],
+          "std-requires": [],
+          "cjPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static",
+          "libPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static/stdx",
+          "libName": "stdx.compress"
         },
         "stdx.encoding.url": {
           "isMacroPackage": false,
@@ -102,8 +257,8 @@
           "std-requires": [
             "std.collection"
           ],
-          "cjPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static",
-          "libPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static/stdx",
+          "cjPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static",
+          "libPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static/stdx",
           "libName": "stdx.encoding.url"
         },
         "stdx.crypto.crypto": {
@@ -117,8 +272,8 @@
             "std.math",
             "std.sync"
           ],
-          "cjPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static",
-          "libPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static/stdx",
+          "cjPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static",
+          "libPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static/stdx",
           "libName": "stdx.crypto.crypto"
         },
         "stdx.fuzz.fuzz": {
@@ -129,17 +284,17 @@
             "std.convert",
             "std.process"
           ],
-          "cjPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static",
-          "libPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static/stdx",
+          "cjPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static",
+          "libPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static/stdx",
           "libName": "stdx.fuzz.fuzz"
         },
-        "stdx.fuzz": {
+        "stdx.unittest": {
           "isMacroPackage": false,
           "requires": [],
           "std-requires": [],
-          "cjPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static",
-          "libPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static/stdx",
-          "libName": "stdx.fuzz"
+          "cjPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static",
+          "libPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static/stdx",
+          "libName": "stdx.unittest"
         },
         "stdx.unittest.data": {
           "isMacroPackage": false,
@@ -155,9 +310,17 @@
             "std.math",
             "std.unittest.common"
           ],
-          "cjPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static",
-          "libPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static/stdx",
+          "cjPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static",
+          "libPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static/stdx",
           "libName": "stdx.unittest.data"
+        },
+        "stdx.fuzz": {
+          "isMacroPackage": false,
+          "requires": [],
+          "std-requires": [],
+          "cjPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static",
+          "libPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static/stdx",
+          "libName": "stdx.fuzz"
         },
         "stdx.crypto.x509": {
           "isMacroPackage": false,
@@ -174,8 +337,8 @@
             "std.io",
             "std.time"
           ],
-          "cjPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static",
-          "libPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static/stdx",
+          "cjPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static",
+          "libPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static/stdx",
           "libName": "stdx.crypto.x509"
         },
         "stdx.crypto.digest": {
@@ -184,17 +347,17 @@
           "std-requires": [
             "std.crypto.digest"
           ],
-          "cjPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static",
-          "libPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static/stdx",
+          "cjPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static",
+          "libPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static/stdx",
           "libName": "stdx.crypto.digest"
         },
-        "stdx": {
+        "stdx.encoding.base64": {
           "isMacroPackage": false,
           "requires": [],
           "std-requires": [],
-          "cjPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static",
-          "libPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static/stdx",
-          "libName": "stdx"
+          "cjPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static",
+          "libPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static/stdx",
+          "libName": "stdx.encoding.base64"
         },
         "stdx.net.http": {
           "isMacroPackage": false,
@@ -221,27 +384,25 @@
             "std.time",
             "std.unicode"
           ],
-          "cjPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static",
-          "libPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static/stdx",
+          "cjPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static",
+          "libPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static/stdx",
           "libName": "stdx.net.http"
         },
         "stdx.encoding": {
           "isMacroPackage": false,
           "requires": [],
           "std-requires": [],
-          "cjPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static",
-          "libPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static/stdx",
+          "cjPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static",
+          "libPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static/stdx",
           "libName": "stdx.encoding"
         },
-        "stdx.serialization.serialization": {
+        "stdx.encoding.hex": {
           "isMacroPackage": false,
           "requires": [],
-          "std-requires": [
-            "std.collection"
-          ],
-          "cjPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static",
-          "libPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static/stdx",
-          "libName": "stdx.serialization.serialization"
+          "std-requires": [],
+          "cjPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static",
+          "libPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static/stdx",
+          "libName": "stdx.encoding.hex"
         },
         "stdx.logger": {
           "isMacroPackage": false,
@@ -256,49 +417,9 @@
             "std.sync",
             "std.time"
           ],
-          "cjPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static",
-          "libPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static/stdx",
+          "cjPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static",
+          "libPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static/stdx",
           "libName": "stdx.logger"
-        },
-        "stdx.crypto": {
-          "isMacroPackage": false,
-          "requires": [],
-          "std-requires": [],
-          "cjPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static",
-          "libPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static/stdx",
-          "libName": "stdx.crypto"
-        },
-        "stdx.net": {
-          "isMacroPackage": false,
-          "requires": [],
-          "std-requires": [],
-          "cjPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static",
-          "libPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static/stdx",
-          "libName": "stdx.net"
-        },
-        "stdx.crypto.keys": {
-          "isMacroPackage": false,
-          "requires": [
-            "stdx.crypto.digest",
-            "stdx.crypto.x509"
-          ],
-          "std-requires": [
-            "std.crypto.digest",
-            "std.io",
-            "std.math.numeric",
-            "std.sync"
-          ],
-          "cjPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static",
-          "libPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static/stdx",
-          "libName": "stdx.crypto.keys"
-        },
-        "stdx.serialization": {
-          "isMacroPackage": false,
-          "requires": [],
-          "std-requires": [],
-          "cjPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static",
-          "libPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static/stdx",
-          "libName": "stdx.serialization"
         },
         "stdx.net.tls": {
           "isMacroPackage": false,
@@ -314,33 +435,79 @@
             "std.sync",
             "std.time"
           ],
-          "cjPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static",
-          "libPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static/stdx",
+          "cjPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static",
+          "libPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static/stdx",
           "libName": "stdx.net.tls"
         },
-        "stdx.encoding.base64": {
+        "stdx.crypto": {
           "isMacroPackage": false,
           "requires": [],
           "std-requires": [],
-          "cjPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static",
-          "libPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static/stdx",
-          "libName": "stdx.encoding.base64"
+          "cjPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static",
+          "libPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static/stdx",
+          "libName": "stdx.crypto"
         },
-        "stdx.compress": {
+        "stdx.net": {
           "isMacroPackage": false,
           "requires": [],
           "std-requires": [],
-          "cjPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static",
-          "libPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static/stdx",
-          "libName": "stdx.compress"
+          "cjPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static",
+          "libPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static/stdx",
+          "libName": "stdx.net"
         },
-        "stdx.unittest": {
+        "stdx.crypto.keys": {
+          "isMacroPackage": false,
+          "requires": [
+            "stdx.crypto.digest",
+            "stdx.crypto.x509"
+          ],
+          "std-requires": [
+            "std.crypto.digest",
+            "std.io",
+            "std.math.numeric",
+            "std.sync"
+          ],
+          "cjPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static",
+          "libPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static/stdx",
+          "libName": "stdx.crypto.keys"
+        },
+        "stdx.serialization": {
           "isMacroPackage": false,
           "requires": [],
           "std-requires": [],
-          "cjPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static",
-          "libPath": "/Users/kieran/code/cangjielsp/stdx/darwin_aarch64_llvm/static/stdx",
-          "libName": "stdx.unittest"
+          "cjPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static",
+          "libPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static/stdx",
+          "libName": "stdx.serialization"
+        },
+        "stdx": {
+          "isMacroPackage": false,
+          "requires": [],
+          "std-requires": [],
+          "cjPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static",
+          "libPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static/stdx",
+          "libName": "stdx"
+        },
+        "stdx.log": {
+          "isMacroPackage": false,
+          "requires": [],
+          "std-requires": [
+            "std.collection",
+            "std.sync",
+            "std.time"
+          ],
+          "cjPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static",
+          "libPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static/stdx",
+          "libName": "stdx.log"
+        },
+        "stdx.serialization.serialization": {
+          "isMacroPackage": false,
+          "requires": [],
+          "std-requires": [
+            "std.collection"
+          ],
+          "cjPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static",
+          "libPath": "/Users/kieran/code/cangjielsp/json-rpc/third_party/stdx/darwin_aarch64_llvm/static/stdx",
+          "libName": "stdx.serialization.serialization"
         }
       },
       "packageRequiresSort": [
